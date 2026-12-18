@@ -26,6 +26,10 @@ Raw responses are stored in 'raw/torvik/', 'raw/scoreboard/', and 'raw/summary/'
 
 Reflection questions are answered in main project notebook at the very end of the notebook.
 
+# API
+https://anyahuang66.pythonanywhere.com
 
+# Presentation Video
+https://www.youtube.com/watch?v=4qVI4NanmDM
 
 
