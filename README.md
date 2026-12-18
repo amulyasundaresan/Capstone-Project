@@ -24,6 +24,8 @@ Raw responses are stored in 'raw/torvik/', 'raw/scoreboard/', and 'raw/summary/'
 4. **Analyze:** Answered six questions with SQL and created charts.
 5. **Publish:** Served results from the SQLite database on PythonAnywhere.
 
+Reflection questions are answered in main project notebook at the very end of the notebook.
+
 
 
 
