@@ -27,7 +27,14 @@ Raw responses are stored in 'raw/torvik/', 'raw/scoreboard/', and 'raw/summary/'
 Reflection questions are answered in main project notebook at the very end of the notebook.
 
 # API
-https://anyahuang66.pythonanywhere.com
+Live API: https://anyahuang66.pythonanywhere.com
+Routes:
+GET /teams
+GET /teams/{team}
+GET /games?date=YYYY-MM-DD
+GET /matchup?a=...&b=...
+GET /leaders?stat=points
+GET /docs
 
 # Presentation Video
 https://www.youtube.com/watch?v=4qVI4NanmDM
