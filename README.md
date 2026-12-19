@@ -19,6 +19,112 @@ The notebook uses a copy of the December 18, 2026 snapshot stored as 'Torvik_12_
 
 Raw responses are stored in 'raw/torvik/', 'raw/scoreboard/', and 'raw/summary/' so there are no repeated downloads.
 
+# Tables in our Database
+## Database Tables
+
+Our project uses a SQLite database named `acc.db` containing six main tables. These tables organize team information, Torvik ratings, game results, and individual player statistics.
+
+### 1. `teams`
+Stores information about each team.
+
+| Column | Description |
+|---|---|
+| `team_id` | ESPN team identifier (Primary Key) |
+| `team_name` | Team name |
+| `conference` | Team's conference |
+
+### 2. `team_crosswalk`
+Connects team names between ESPN and Bart Torvik to ensure consistent identification across both data sources.
+
+| Column | Description |
+|---|---|
+| `team_id` | ESPN team identifier (Primary Key) |
+| `espn_name` | Team name as listed by ESPN |
+| `norm_name` | Standardized team name used for matching |
+| `torvik_name` | Corresponding team name in Bart Torvik |
+
+### 3. `ratings`
+Stores Bart Torvik's team ratings for each snapshot date. This table includes ratings for Division I teams, allowing us to evaluate the strength of opponents as well as ACC teams.
+
+| Column | Description |
+|---|---|
+| `snapshot_date` | Date the ratings were collected |
+| `torvik_name` | Team name as listed by Torvik |
+| `conference` | Team's conference |
+| `rank` | National ranking |
+| `record` | Team's win-loss record |
+| `adjoe` | Adjusted offensive efficiency |
+| `adjde` | Adjusted defensive efficiency |
+| `barthag` | Estimated probability of beating an average Division I team |
+| `adjt` | Adjusted tempo |
+| `sos` | Strength of schedule, if included in the updated database |
+
+**Primary Key:** (`snapshot_date`, `torvik_name`)
+
+### 4. `games`
+Stores game-level information, with one row representing each game.
+
+| Column | Description |
+|---|---|
+| `game_id` | Unique ESPN game identifier (Primary Key) |
+| `game_date` | Game date in Eastern time |
+| `utc_start` | Original game start time in UTC |
+| `neutral` | Indicates whether the game was played at a neutral site |
+| `home_id` | Home team's ESPN identifier |
+| `home_name` | Home team's name |
+| `home_score` | Home team's final score |
+| `away_id` | Away team's ESPN identifier |
+| `away_name` | Away team's name |
+| `away_score` | Away team's final score |
+
+### 5. `team_games`
+Stores one row per team per game. Each game appears twice, once for each participating team. This table includes game results, team statistics, and estimated possessions.
+
+| Column | Description |
+|---|---|
+| `game_id` | Unique game identifier |
+| `game_date` | Date of the game |
+| `team_id` | ESPN identifier of the team |
+| `team_name` | Team name |
+| `opp_id` | Opponent's ESPN identifier |
+| `opp_name` | Opponent's name |
+| `site` | Whether the team played home, away, or at a neutral site |
+| `pts_for` | Points scored by the team |
+| `pts_against` | Points scored by the opponent |
+| `margin` | Difference between points scored and allowed |
+| `win` | Indicates whether the team won |
+| `fgm` | Field goals made |
+| `fga` | Field goals attempted |
+| `tpm` | Three-pointers made |
+| `tpa` | Three-pointers attempted |
+| `ftm` | Free throws made |
+| `fta` | Free throws attempted |
+| `oreb` | Offensive rebounds |
+| `reb` | Total rebounds |
+| `ast` | Assists |
+| `stl` | Steals |
+| `blk` | Blocks |
+| `tov` | Turnovers |
+| `poss` | Estimated possessions for the team |
+| `game_poss` | Estimated total game possessions |
+
+### 6. `player_games`
+Stores individual player statistics, with one row representing each player's performance in a particular game.
+
+| Column | Description |
+|---|---|
+| `game_id` | Unique game identifier |
+| `team_id` | Player's team identifier |
+| `player_id` | Unique player identifier |
+| `player_name` | Player's name |
+| `minutes` | Minutes played |
+| `points` | Points scored |
+| `rebounds` | Total rebounds |
+| `assists` | Assists |
+| `steals` | Steals |
+| `blocks` | Blocks |
+| `turnovers` | Turnovers |
+
 # Notebook Outline 
 
 1. **Extract:** Retrieved the Torvik CSV, daily ESPN scoreboards, and summaries for completed games; reused raw files on reruns.
